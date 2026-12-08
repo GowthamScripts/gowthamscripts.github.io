@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, RotateCcw, Send } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { statusLabel, useExamLive } from "@/components/exam/use-exam-live";
 import { useLocalStorage } from "@/lib/hooks/use-local-storage";
@@ -36,6 +36,7 @@ export function AnswerSheet() {
   const [raw, setRaw] = useLocalStorage(storageKeys.progress);
   const progress = readProgress(raw);
   const { status, publish } = useExamLive();
+  const headerHeight = useHeaderHeight();
 
   const save = (next: ExamState) => {
     setRaw(JSON.stringify(next));
@@ -76,7 +77,10 @@ export function AnswerSheet() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <div className="sticky top-16 z-10 border-b bg-background/95 py-3 backdrop-blur">
+      <div
+        className="sticky z-10 border-b bg-background/95 py-3 backdrop-blur"
+        style={{ top: headerHeight }}
+      >
         <div className="flex items-center justify-between gap-4 text-sm">
           <p className="font-medium">
             {answered} / {questionCount} answered
@@ -140,6 +144,19 @@ export function AnswerSheet() {
       </div>
     </div>
   );
+}
+
+/** The site header's current height, so the progress bar can sit right under it. */
+function useHeaderHeight() {
+  const [height, setHeight] = useState(57);
+  useEffect(() => {
+    const header = document.querySelector("header");
+    if (!header) return;
+    const observer = new ResizeObserver(() => setHeight(header.getBoundingClientRect().height));
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+  return height;
 }
 
 function QuestionRow({

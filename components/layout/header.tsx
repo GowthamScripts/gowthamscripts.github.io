@@ -27,6 +27,8 @@ export function Header({ name, initials, availability }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  // Temporary exam feature: the header stays put there, so the answer sheet's bar can sit under it.
+  const pinned = pathname.startsWith("/exam");
 
   useScrollPosition((y, previous) => {
     setScrolled(y > 80);
@@ -38,7 +40,7 @@ export function Header({ name, initials, availability }: HeaderProps) {
       onFocusCapture={() => setHidden(false)}
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,translate] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] print:hidden",
-        hidden && "-translate-y-full",
+        hidden && !pinned && "-translate-y-full",
         scrolled
           ? "border-border bg-background/85 backdrop-blur-md"
           : "border-transparent bg-transparent",
