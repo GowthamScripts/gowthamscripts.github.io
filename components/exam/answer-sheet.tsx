@@ -75,8 +75,8 @@ export function AnswerSheet() {
   };
 
   return (
-    <div>
-      <div className="sticky top-16 z-10 -mx-4 border-b bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+    <div className="mx-auto max-w-2xl">
+      <div className="sticky top-16 z-10 border-b bg-background/95 py-3 backdrop-blur">
         <div className="flex items-center justify-between gap-4 text-sm">
           <p className="font-medium">
             {answered} / {questionCount} answered
@@ -110,7 +110,7 @@ export function AnswerSheet() {
         </div>
       </div>
 
-      <ol className="mt-6 grid gap-3 md:grid-cols-2">
+      <ol className="mt-6 space-y-4">
         {questions.map((question) => (
           <QuestionRow
             key={question}
@@ -160,7 +160,7 @@ function QuestionRow({
   return (
     <li>
       <form
-        className={`flex items-center gap-3 rounded-xl border-2 p-3 transition-colors ${
+        className={`flex items-center gap-3 rounded-2xl border-2 bg-card p-3 shadow-sm transition-colors sm:gap-4 sm:p-4 ${
           pending ? "border-primary/60" : saved ? "border-success/40" : "border-border"
         }`}
         onSubmit={(event) => {
@@ -175,7 +175,7 @@ function QuestionRow({
           aria-label={`Question ${label}`}
           className="flex min-w-0 flex-1 items-center gap-3"
         >
-          <span aria-hidden className="w-7 shrink-0 text-right text-lg font-semibold tabular-nums">
+          <span aria-hidden className="w-10 shrink-0 text-center text-2xl font-bold tabular-nums">
             {label}
           </span>
           <div className="grid flex-1 grid-cols-4 gap-2">
