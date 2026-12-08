@@ -41,9 +41,11 @@ export function Header({ name, initials, availability }: HeaderProps) {
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,translate] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] print:hidden",
         hidden && !pinned && "-translate-y-full",
-        scrolled
-          ? "border-border bg-background/85 backdrop-blur-md"
-          : "border-transparent bg-transparent",
+        pinned
+          ? "border-border bg-background"
+          : scrolled
+            ? "border-border bg-background/85 backdrop-blur-md"
+            : "border-transparent bg-transparent",
       )}
     >
       <div
