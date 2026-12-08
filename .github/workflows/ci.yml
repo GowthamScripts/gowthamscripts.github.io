@@ -29,6 +29,9 @@ jobs:
       - run: npm test
       # Writes the static site to out/.
       - run: npm run build
+        env:
+          # Temporary exam feature: the Ably key, from the repository secret ABLY_KEY.
+          NEXT_PUBLIC_ABLY_KEY: ${{ secrets.ABLY_KEY }}
       # Lighthouse on every page; fails under 95 performance or 100 accessibility / best practices / SEO.
       - run: npx --yes @lhci/cli@0.16.1 autorun
       - uses: actions/upload-pages-artifact@v4

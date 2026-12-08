@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { ExamTitle } from "@/components/exam/exam-title";
 import { Analytics } from "@/components/layout/analytics";
 import { CommandPaletteLoader } from "@/components/layout/command-palette-loader";
 import type { PaletteItem } from "@/components/layout/command-palette";
@@ -104,6 +105,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {/* On phones, sit above the bottom action bar. */}
           <CommandPaletteLoader items={paletteItems} email={getContact().email} />
           <ToasterLoader />
+          {/* Temporary exam feature: the latest answer in the tab title (watch mode). */}
+          <ExamTitle />
         </Providers>
         <Analytics />
         <script
