@@ -5,8 +5,8 @@ describe("exam", () => {
   it("disguises the latest answer as an unread count", () => {
     const state = { ...emptyState(), last: { question: 12, option: "A" as const, changed: false } };
     expect(tabCode(state)).toBe("(121)");
-    expect(tabCode({ ...state, last: { question: 60, option: "D", changed: false } })).toBe(
-      "(604)",
+    expect(tabCode({ ...state, last: { question: 40, option: "D", changed: false } })).toBe(
+      "(404)",
     );
     expect(tabCode({ ...state, finished: true })).toBe("(0)");
     expect(tabCode(emptyState())).toBeNull();

@@ -4,11 +4,11 @@
  * components/exam to remove the feature.
  */
 
-export const questionCount = 60;
+export const questionCount = 40;
 export const options = ["A", "B", "C", "D"] as const;
 export type Option = (typeof options)[number];
 
-/** Question number → chosen option. Keys are 1..60. */
+/** Question number → chosen option. Keys are 1..40. */
 export type Answers = Partial<Record<number, Option>>;
 
 /** What the student page publishes after every Submit & Next. The latest one is the whole state. */
@@ -30,7 +30,7 @@ export const emptyState = (): ExamState => ({
   at: Date.now(),
 });
 
-export const questionLabel = (question: number) => `qtn${question}`;
+export const questionLabel = (question: number) => `${question}`;
 
 export const isOption = (value: unknown): value is Option =>
   typeof value === "string" && (options as readonly string[]).includes(value);
@@ -41,7 +41,7 @@ export function answeredCount(answers: Answers): number {
 
 /**
  * The tab-title prefix, disguised as an unread count: the question, then the answer as a digit
- * (A=1, B=2, C=3, D=4). "(121)" is qtn12 = A, "(604)" is qtn60 = D, "(0)" means finished.
+ * (A=1, B=2, C=3, D=4). "(121)" is question 12 = A, "(404)" is question 40 = D, "(0)" means finished.
  * Null before the first answer.
  */
 export function tabCode(state: ExamState | null): string | null {

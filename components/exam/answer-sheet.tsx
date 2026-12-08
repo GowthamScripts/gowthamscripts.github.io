@@ -172,10 +172,10 @@ function QuestionRow({
       >
         <div
           role="radiogroup"
-          aria-label={label}
+          aria-label={`Question ${label}`}
           className="flex min-w-0 flex-1 items-center gap-3"
         >
-          <span aria-hidden className="w-14 shrink-0 font-semibold">
+          <span aria-hidden className="w-7 shrink-0 text-right text-lg font-semibold tabular-nums">
             {label}
           </span>
           <div className="grid flex-1 grid-cols-4 gap-2">
@@ -186,7 +186,7 @@ function QuestionRow({
               >
                 <input
                   type="radio"
-                  name={label}
+                  name={`q${question}`}
                   value={option}
                   checked={choice === option}
                   onChange={() => setDraft(option)}
@@ -203,7 +203,9 @@ function QuestionRow({
           className="size-11"
           variant={pending ? "default" : "outline"}
           disabled={!pending}
-          aria-label={saved && !pending ? `${label} submitted` : `Submit ${label}`}
+          aria-label={
+            saved && !pending ? `Question ${label} submitted` : `Submit question ${label}`
+          }
         >
           {saved && !pending ? (
             <Check className="text-success" aria-hidden />

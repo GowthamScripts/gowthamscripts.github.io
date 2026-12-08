@@ -7,7 +7,7 @@ import { storageKeys, tabCode } from "@/lib/exam/core";
 
 /**
  * Temporary exam feature: puts the latest answer in front of the tab title, disguised as an unread
- * count ("(121) About — …" is qtn12 = A; see tabCode).
+ * count ("(121) About — …" is question 12 = A; see tabCode).
  * On /exam/live, and on every other page once /exam/live has been opened in this browser.
  * Never on the student's page. Ordinary visitors never load Ably.
  */
